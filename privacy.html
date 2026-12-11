@@ -117,6 +117,12 @@ html[data-theme="dark"] .tgl .i-sun{display:block} html[data-theme="dark"] .tgl 
   direction:ltr;text-align:left;font-size:.82rem;color:var(--ink-3);line-height:1.8;max-width:70ch}
 .footer__en a{color:var(--green)}
 .footer__legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;font-size:.8rem;color:var(--ink-3)}
+.doc-table{width:100%;border-collapse:collapse;margin:16px 0 4px;font-size:.9rem}
+.doc-table th,.doc-table td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc-table thead th{font-size:.78rem;font-weight:800;color:var(--ink-3);border-bottom:1px solid var(--line-2)}
+.doc-table tbody tr:hover{background:var(--card-2)}
+.doc-table td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:600px){.doc-table{font-size:.84rem}.doc-table th,.doc-table td{padding:9px 8px}.doc-table td:first-child{white-space:normal}}
 .footer__seal{display:flex;justify-content:flex-start;margin-top:clamp(22px,3vw,34px)}
 .footer__mark{width:46px;height:46px;flex:none;display:block;border-radius:12px;filter:drop-shadow(0 10px 22px var(--glow));transition:transform .4s var(--ease)}
 .footer__seal:hover .footer__mark{transform:translateY(-3px) rotate(-4deg)}
@@ -293,6 +299,7 @@ html[data-theme="dark"] .tgl .i-sun{display:block} html[data-theme="dark"] .tgl 
       <p>التطبيق بيشتغل أوفلاين. الحالات الوحيدة اللي بيستخدم فيها الشبكة:</p>
       <ul class="doc-list">
         <li><b>النسخ الاحتياطي على Google Drive:</b> لو فعّلته وسجّلت دخول بحسابك في جوجل، التطبيق بيحفظ نسخة في حسابك أنت، وبيقرأها لو أنت طلبت الاسترجاع. الوصول بيتم بموافقتك على تسجيل الدخول، ومحدش غيرك بيوصل للنسخة.</li>
+        <li><b>تشفير النسخة:</b> ملف النسخة الاحتياطية محمي بـAES-GCM، ومفتاحه مشتق من كلمة السر اللي إنت بتدخلها — من غيرها الملف مش بيتفتح، ولا حد يقدر يقراه.</li>
         <li><b>أسعار الذهب والعملات:</b> التطبيق بيجيب أسعار عامة عشان يعرضها، وبيحتفظ بآخر سعر على الجهاز عشان يشتغل بدون نت.</li>
       </ul>
       <p class="doc-note">مفيش أي طلب شبكة تاني، ومفيش أي بيانات مالية بتتبعت في الحالتين دول.</p>
@@ -301,11 +308,17 @@ html[data-theme="dark"] .tgl .i-sun{display:block} html[data-theme="dark"] .tgl 
     <article class="doc-sec" id="s6" data-reveal>
       <span class="doc-num">٦</span>
       <h2>الأذونات وليه</h2>
-      <ul class="doc-list">
-        <li><b>إذن قراءة الإشعارات:</b> لتسجيل العمليات من إشعارات البنوك والمحافظ (اختياري).</li>
-        <li><b>البصمة:</b> لقفل التطبيق (اختياري).</li>
-        <li><b>الملفات:</b> لتصدير عملياتك في ملف CSV أنت بتختار مكانه، وللنسخ الاحتياطي.</li>
-      </ul>
+      <table class="doc-table">
+        <thead><tr><th>الإذن</th><th>ليه التطبيق بيطلبه</th><th>اختياري؟</th></tr></thead>
+        <tbody>
+          <tr><td>قراءة الإشعارات</td><td>يسجّل العمليات من إشعارات البنوك والمحافظ اللي إنت بتضيفها بنفسك</td><td>أيوه</td></tr>
+          <tr><td>الكاميرا</td><td>تصوير فاتورة واستخراج المبلغ منها — القراءة بتحصل على الجهاز</td><td>أيوه</td></tr>
+          <tr><td>البصمة</td><td>قفل التطبيق — التحقق بيحصل عن طريق نظام التشغيل</td><td>أيوه</td></tr>
+          <tr><td>الملفات</td><td>تصدير عملياتك في ملف CSV إنت بتختار مكانه، والنسخ الاحتياطي</td><td>أيوه</td></tr>
+          <tr><td>الإنترنت</td><td>أسعار الذهب والعملات، والنسخ الاحتياطي لو فعّلته</td><td>التطبيق شغّال من غيره</td></tr>
+        </tbody>
+      </table>
+      <p class="doc-note">مفيش إذن بيتفعّل من غير موافقتك، والتطبيق شغّال من غير أي واحد فيها.</p>
     </article>
 
     <article class="doc-sec" id="s7" data-reveal>
@@ -339,8 +352,18 @@ html[data-theme="dark"] .tgl .i-sun{display:block} html[data-theme="dark"] .tgl 
       <p>No analytics, no ads, no tracking, no third-party sharing or selling of data.</p>
       <p><b>Notifications:</b> if you grant notification access, the app reads bank and wallet notification text on your device to turn it into transactions. Parsing happens locally; raw text is never uploaded and is not stored when it is not a financial transaction. One-time passwords are ignored entirely.</p>
       <p><b>Biometrics:</b> app lock uses your device's own biometric check. The app never sees or stores your fingerprint.</p>
-      <p><b>Network use:</b> only two cases. (1) Google Drive backup, if you enable it and sign in with your own Google account: the backup is written to your own Drive and read back only when you restore. (2) Public gold and currency rates, which are displayed and cached on the device for offline use. No financial data is transmitted in either case.</p>
-      <p><b>Permissions:</b> notification access (optional, to log transactions), biometrics (optional, app lock), file access (to export your transactions to a CSV file you choose and to back up).</p>
+      <p><b>Network use:</b> only two cases. (1) Google Drive backup, if you enable it and sign in with your own Google account: the backup is written to your own Drive and read back only when you restore. The backup file is protected with AES-GCM, with a key derived from the passphrase you enter, so the file cannot be opened without it. (2) Public gold and currency rates, which are displayed and cached on the device for offline use. No financial data is transmitted in either case.</p>
+      <table class="doc-table">
+        <thead><tr><th>Permission</th><th>What it is for</th><th>Optional</th></tr></thead>
+        <tbody>
+          <tr><td>Notification access</td><td>Logs transactions from the bank and wallet notifications you add yourself</td><td>Yes</td></tr>
+          <tr><td>Camera</td><td>Photograph a receipt and extract the amount, read on the device</td><td>Yes</td></tr>
+          <tr><td>Biometrics</td><td>App lock; verification is handled by the operating system</td><td>Yes</td></tr>
+          <tr><td>Files</td><td>Export your transactions to a CSV file you choose, and backups</td><td>Yes</td></tr>
+          <tr><td>Internet</td><td>Public gold and currency rates, and backup if you enable it</td><td>The app runs without it</td></tr>
+        </tbody>
+      </table>
+      <p>No permission is enabled without your consent, and the app runs without any of them.</p>
       <p><b>Retention and deletion:</b> data stays on your device while the app is installed. Uninstalling the app or clearing its data removes local data. Drive backups are deleted by you in Google Drive.</p>
       <p><b>Children:</b> the app is not directed to children under 18 and collects no user data.</p>
       <p><b>Contact:</b> <a href="mailto:hamzahossam.apps.dev@gmail.com">hamzahossam.apps.dev@gmail.com</a></p>
