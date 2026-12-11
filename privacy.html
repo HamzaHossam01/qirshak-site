@@ -4,82 +4,395 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سياسة الخصوصية — قرشك</title>
+<meta name="description" content="سياسة خصوصية تطبيق قرشك: كل البيانات على جهازك، مفيش سيرفر، مفيش تحليلات ولا إعلانات، ومفيش حساب عندنا.">
+<meta name="theme-color" content="#07734F">
+<link rel="canonical" href="https://qirshak.github.io/qirshak-site/privacy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307734F'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 25h28a4 4 0 0 1 4 4v2'/%3E%3Crect x='14' y='25' width='36' height='24' rx='7'/%3E%3Cpath d='M42 37h4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#0fbf6a;--ink:#111;--muted:#555;--line:#e5e5e5}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.75;background:#fff}
-.wrap{max-width:720px;margin:0 auto;padding:48px 20px 64px}
-h1{font-size:26px;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 24px;font-size:14px}
-h2{font-size:18px;margin:28px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
-ul{padding-inline-start:22px;margin:8px 0}
-li{margin:4px 0}
-a{color:var(--green)}
-.en{direction:ltr;text-align:left;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
-footer{margin-top:40px;color:var(--muted);font-size:13px}
+
+/* ---------- tokens ---------- */
+:root{
+  --bg:#F3F6F4; --bg-2:#EAEFEC; --card:#FFFFFF; --card-2:#F7FAF8;
+  --ink:#0D1311; --ink-2:#4A5A54; --ink-3:#7E908A;
+  --line:#DCE6E1; --line-2:#C9D6D0;
+  --green:#07734F; --green-soft:#0A8F62; --mint:#D3EBE1; --mint-2:#E7F3ED;
+  --btn-bg:#07734F; --btn-ink:#FFFFFF;
+  --glow:rgba(10,143,98,.16);
+  --shadow-sm:0 2px 6px rgba(9,35,25,.05);
+  --shadow-md:0 18px 40px -22px rgba(9,40,28,.30);
+  --shadow-lg:0 50px 90px -50px rgba(9,40,28,.45);
+  --maxw:1160px; --r:20px;
+  --ease:cubic-bezier(.22,.68,.24,1);
+}
+html[data-theme="dark"]{
+  --bg:#07110D; --bg-2:#0A1712; --card:#0D1D17; --card-2:#102420;
+  --ink:#E9F2ED; --ink-2:#A9BDB4; --ink-3:#7E958C;
+  --line:rgba(233,242,237,.11); --line-2:rgba(233,242,237,.18);
+  --green:#2BD98F; --green-soft:#37E79C; --mint:rgba(43,217,143,.13); --mint-2:rgba(43,217,143,.07);
+  --btn-bg:#2BD98F; --btn-ink:#04130D;
+  --glow:rgba(43,217,143,.20);
+  --shadow-sm:0 2px 8px rgba(0,0,0,.35);
+  --shadow-md:0 18px 40px -22px rgba(0,0,0,.65);
+  --shadow-lg:0 50px 90px -50px rgba(0,0,0,.8);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Tajawal",-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;
+  font-size:clamp(16px,.55vw + 14.4px,17.5px);line-height:1.85;font-weight:400;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.28;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(18px,4vw,32px)}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:12px;top:12px;background:var(--card);padding:10px 16px;border-radius:12px;z-index:99}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.is-stuck{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(9,35,25,.02)}
+.nav__in{display:flex;align-items:center;gap:clamp(14px,3vw,34px);height:72px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.22rem}
+.brand svg{width:34px;height:34px;flex:none;filter:drop-shadow(0 6px 14px var(--glow))}
+.brand b{letter-spacing:0}
+.brand small{font-weight:500;color:var(--ink-3);font-size:.62rem;letter-spacing:.14em;direction:ltr;margin-top:2px}
+.nav__links{display:flex;gap:clamp(10px,2vw,26px);margin-inline-start:auto;font-size:.94rem;font-weight:500;color:var(--ink-2)}
+.nav__links a{position:relative;padding:6px 2px}
+.nav__links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;border-radius:2px;background:var(--green);transform:scaleX(0);transform-origin:inline-start;transition:transform .35s var(--ease)}
+.nav__links a:hover{color:var(--ink)}
+.nav__links a:hover::after{transform:scaleX(1)}
+.tgl{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .25s,transform .25s}
+.tgl:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.tgl svg{width:19px;height:19px}
+html[data-theme="dark"] .tgl .i-sun{display:block} html[data-theme="dark"] .tgl .i-moon{display:none}
+.tgl .i-sun{display:none} .tgl .i-moon{display:block}
+@media(max-width:760px){.nav__links{display:none}}
+
+/* ---------- shared bits ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--green);
+  background:var(--mint-2);border:1px solid color-mix(in srgb,var(--green) 22%,transparent);
+  padding:6px 14px;border-radius:999px;letter-spacing:.01em}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}
+.chip{display:inline-block;font-size:.74rem;font-weight:700;color:var(--green);background:var(--mint-2);
+  border:1px solid color-mix(in srgb,var(--green) 18%,transparent);padding:3px 11px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:54px;padding:0 26px;border-radius:15px;
+  font-weight:700;font-size:1rem;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .3s,background .25s,border-color .25s}
+.btn--primary{background:var(--btn-bg);color:var(--btn-ink);box-shadow:0 14px 30px -14px color-mix(in srgb,var(--green) 70%,transparent)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 20px 38px -14px color-mix(in srgb,var(--green) 75%,transparent)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn--ghost:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.section{padding-block:clamp(64px,9vw,116px)}
+.section__head{max-width:660px;margin-bottom:clamp(32px,5vw,58px)}
+.section__head h2{font-size:clamp(1.75rem,3.4vw,2.7rem);margin:14px 0 12px}
+.section__head p{color:var(--ink-2);font-size:1.03rem}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);background:var(--bg-2);padding-block:clamp(36px,5vw,56px) 28px}
+.footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(20px,4vw,48px)}
+.footer__brand p{color:var(--ink-2);font-size:.92rem;margin-top:12px;max-width:32ch}
+.footer h4{font-size:.82rem;font-weight:800;color:var(--ink-3);margin-bottom:12px;letter-spacing:.02em}
+.footer li{margin-bottom:9px}
+.footer li a{font-size:.92rem;color:var(--ink-2);transition:color .2s}
+.footer li a:hover{color:var(--green)}
+.footer__en{margin-top:clamp(26px,4vw,38px);padding-top:22px;border-top:1px solid var(--line);
+  direction:ltr;text-align:left;font-size:.82rem;color:var(--ink-3);line-height:1.8;max-width:70ch}
+.footer__en a{color:var(--green)}
+.footer__legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;font-size:.8rem;color:var(--ink-3)}
+@media(max-width:760px){.footer__grid{grid-template-columns:1fr 1fr}.footer__brand{grid-column:1/-1}}
+
+/* ---------- motion ---------- */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0ms)}
+[data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .float,.hero h1 em::before{animation:none!important}
+  .hero h1 em::before{transform:scaleX(1)}
+  .phone__screen img{transition:none}
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+}
+
+
+/* ---------- doc page ---------- */
+.doc-hero{position:relative;overflow:hidden;padding-block:clamp(38px,5.5vw,68px) clamp(22px,3vw,34px);border-bottom:1px solid var(--line)}
+.doc-hero::before{content:"";position:absolute;inset:-40% -10% auto 30%;height:520px;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--green) 16%,transparent),transparent 70%)}
+.doc-hero .wrap{position:relative}
+.doc-hero h1{font-size:clamp(1.65rem,3.5vw,2.5rem);margin:16px 0 14px;max-width:26ch}
+.doc-hero__sub{display:block;font-size:clamp(.95rem,1.6vw,1.25rem);font-weight:500;color:var(--ink-3);margin-top:6px}
+.doc-hero__lede{color:var(--ink-2);max-width:60ch;font-size:clamp(.98rem,1.2vw,1.06rem)}
+.doc-hero__meta{margin-top:16px;font-size:.84rem;color:var(--ink-3)}
+.doc-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.doc-facts li{display:inline-flex;align-items:center;font-size:.79rem;font-weight:700;color:var(--ink-2);
+  background:var(--card);border:1px solid var(--line);padding:6px 13px;border-radius:99px;box-shadow:var(--shadow-sm)}
+.doc-facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);margin-inline-end:8px;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent)}
+.doc{display:grid;grid-template-columns:252px 1fr;gap:clamp(22px,3.4vw,48px);align-items:start;
+  padding-block:clamp(26px,3.6vw,44px) clamp(56px,7vw,92px)}
+.doc-toc{position:sticky;top:92px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px;box-shadow:var(--shadow-sm)}
+.doc-toc h2{font-size:.78rem;color:var(--ink-3);font-weight:800;margin-bottom:10px}
+.doc-toc ol{list-style:none}
+.doc-toc a{display:block;padding:7px 10px;border-radius:9px;font-size:.88rem;color:var(--ink-2);
+  transition:background .22s,color .22s}
+.doc-toc a:hover{background:var(--mint-2);color:var(--green)}
+.doc-toc__en{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.84rem}
+.doc-toc__en a{color:var(--green);font-weight:700}
+.doc-body{min-width:0}
+.doc-sec{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(20px,2.4vw,28px);margin-bottom:14px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:96px;transition:border-color .3s,box-shadow .35s}
+.doc-sec:hover{border-color:color-mix(in srgb,var(--green) 26%,var(--line));box-shadow:var(--shadow-md)}
+.doc-sec h2{font-size:clamp(1.06rem,1.6vw,1.28rem);margin:0 0 10px;padding-inline-end:46px}
+.doc-sec p{color:var(--ink-2);font-size:.96rem;line-height:1.9}
+.doc-sec p + p{margin-top:10px}
+.doc-num{position:absolute;inset-inline-end:clamp(20px,2.4vw,28px);top:clamp(16px,2.2vw,22px);
+  display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mint);
+  font-size:.92rem;font-weight:800;line-height:1;color:var(--green)}
+.doc-list{margin-top:6px}
+.doc-list li{position:relative;padding-inline-start:18px;color:var(--ink-2);font-size:.94rem;line-height:1.85;margin-top:9px}
+.doc-list li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.doc-list b{color:var(--ink)}
+.doc-note{margin-top:14px;padding:12px 15px;border-radius:12px;background:var(--mint-2);
+  border:1px solid color-mix(in srgb,var(--green) 20%,transparent);color:var(--ink)!important;font-size:.9rem!important}
+.doc-sec a{color:var(--green);font-weight:700;border-bottom:1px solid color-mix(in srgb,var(--green) 32%,transparent)}
+.doc-en{direction:ltr;text-align:left;margin-top:26px;background:var(--card-2);border:1px solid var(--line);
+  border-radius:var(--r);padding:clamp(20px,2.4vw,30px);scroll-margin-top:96px}
+.doc-en h2{font-size:clamp(1.05rem,1.6vw,1.25rem);margin-bottom:4px}
+.doc-en__meta{font-size:.8rem;color:var(--ink-3)}
+.doc-en p{margin-top:11px;font-size:.9rem;line-height:1.85;color:var(--ink-2)}
+.doc-en b{color:var(--ink)}
+.doc-en a{color:var(--green);font-weight:700}
+.doc-back{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.doc-back .btn{height:50px}
+@media(max-width:900px){
+  .doc{grid-template-columns:1fr}
+  .doc-toc{position:static}
+  .doc-toc ol{columns:2;column-gap:10px}
+}
+@media(max-width:560px){
+  .doc-toc ol{columns:1}
+  .doc-back .btn{width:100%}
+}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>سياسة الخصوصية — تطبيق قرشك</h1>
-  <p class="sub">آخر تحديث: 11 ديسمبر 2026</p>
-
-  <p>قرشك تطبيق مصاريف وميزانيات يعمل على جهازك. السياسة دي بتوضح بالظبط إيه اللي بيحصل في بياناتك، من غير مبالغة ومن غير تفاصيل مخفية.</p>
-
-  <h2>١. البيانات بتتخزن فين</h2>
-  <p>كل بياناتك — العمليات، الفئات، الميزانيات، الأقساط، الاشتراكات، أهداف التوفير — بتتخزن في قاعدة بيانات على جهازك نفسه. مفيش سيرفر لقرشك، ومفيش حساب بيتعمل عندنا، وبياناتك مش بتترفع لأي مكان من غير ما تطلبها بنفسك.</p>
-
-  <h2>٢. مفيش تحليلات ومفيش إعلانات</h2>
-  <p>التطبيق مفيش فيه أي أدوات تحليلات أو تتبع أو إعلانات، ومفيش فيه أي مكتبة بتبعت معلومات عن استخدامك لأي طرف تالت. مفيش مشاركة أو بيع لأي بيانات مع أي حد.</p>
-
-  <h2>٣. قراءة الإشعارات والرسائل</h2>
-  <p>لو فعّلت إذن قراءة الإشعارات، التطبيق بيقرأ نص إشعارات تطبيقات البنوك والمحافظ (زي InstaPay وفودافون كاش) على الجهاز عشان يحوّلها لعمليات. القراءة والتحليل بيحصلوا على جهازك، والنص الخام مش بيتبعت لأي مكان ومش بيتخزن لو مش عملية مالية. رسائل رمز التحقق (OTP) بتتجاهل تمامًا.</p>
-
-  <h2>٤. البصمة وقفل التطبيق</h2>
-  <p>لو فعّلت قفل التطبيق بالبصمة، البصمة بتتحقق عن طريق نظام التشغيل على جهازك. التطبيق مش بيشوف البصمة ولا بيخزّنها.</p>
-
-  <h2>٥. الاتصال بالإنترنت</h2>
-  <p>التطبيق بيشتغل أوفلاين. الحالات الوحيدة اللي بيستخدم فيها الشبكة:</p>
-  <ul>
-    <li><strong>النسخ الاحتياطي على Google Drive:</strong> لو فعّلته وسجّلت دخول بحسابك في جوجل، التطبيق بيحفظ نسخة في حسابك أنت، وبيقرأها لو أنت طلبت الاسترجاع. الوصول بيتم بموافقتك على تسجيل الدخول، ومحدش غيرك بيوصل للنسخة.</li>
-    <li><strong>أسعار الذهب والعملات:</strong> التطبيق بيجيب أسعار عامة عشان يعرضها، وبيحتفظ بآخر سعر على الجهاز عشان يشتغل بدون نت.</li>
-  </ul>
-  <p>مفيش أي طلب شبكة تاني، ومفيش أي بيانات مالية بتتبعت في الحالتين دول.</p>
-
-  <h2>٦. الأذونات وليه</h2>
-  <ul>
-    <li>إذن قراءة الإشعارات: لتسجيل العمليات من إشعارات البنوك والمحافظ (اختياري).</li>
-    <li>البصمة: لقفل التطبيق (اختياري).</li>
-    <li>الملفات: لتصدير عملياتك في ملف CSV أنت بتختار مكانه، وللنسخ الاحتياطي.</li>
-  </ul>
-
-  <h2>٧. الاحتفاظ بالبيانات وحذفها</h2>
-  <p>البيانات بتفضل على جهازك طول ما التطبيق متسطّب. لو مسحت التطبيق أو مسحت بياناته من إعدادات الجهاز، البيانات المحلية بتتمسح. النسخ الاحتياطية اللي أنت عملتها على Google Drive بتتمسح منك عن طريق Drive نفسه.</p>
-
-  <h2>٨. الأطفال</h2>
-  <p>التطبيق مش موجّه للأطفال أقل من 18 سنة، ومش بيجمع أي بيانات عن أي مستخدم.</p>
-
-  <h2>٩. تغييرات على السياسة</h2>
-  <p>لو حصل تغيير في طريقة تعامل التطبيق مع البيانات، الصفحة دي هتتحدّث بتاريخ جديد، والتغيير هيبان هنا قبل الإصدار اللي بيطبّقه.</p>
-
-  <h2>١٠. التواصل</h2>
-  <p>أي سؤال عن الخصوصية: <a href="mailto:hamzahossam.apps.dev@gmail.com">hamzahossam.apps.dev@gmail.com</a></p>
-
-  <div class="en">
-    <h1 style="font-size:22px">Privacy Policy — Qirshak</h1>
-    <p class="sub">Last updated: 11 December 2026</p>
-    <p>Qirshak is an on-device expense and budget app. All your data (transactions, categories, budgets, installments, subscriptions, savings goals) is stored in a local database on your device. There is no Qirshak server, no account with us, and no upload of your data unless you ask for it.</p>
-    <p><strong>No analytics, no ads, no tracking, no third-party sharing or selling of data.</strong></p>
-    <p><strong>Notifications:</strong> if you grant notification access, the app reads bank and wallet notification text on your device to turn it into transactions. Parsing happens locally; raw text is never uploaded and is not stored when it is not a financial transaction. One-time passwords are ignored entirely.</p>
-    <p><strong>Biometrics:</strong> app lock uses your device's own biometric check. The app never sees or stores your fingerprint.</p>
-    <p><strong>Network use:</strong> only two cases. (1) Google Drive backup, if you enable it and sign in with your own Google account: the backup is written to your own Drive and read back only when you restore. (2) Public gold and currency rates, which are displayed and cached on the device for offline use. No financial data is transmitted in either case.</p>
-    <p><strong>Permissions:</strong> notification access (optional, to log transactions), biometrics (optional, app lock), file access (to export your transactions to a CSV file you choose and to back up).</p>
-    <p><strong>Retention and deletion:</strong> data stays on your device while the app is installed. Uninstalling the app or clearing its data removes local data. Drive backups are deleted by you in Google Drive.</p>
-    <p><strong>Children:</strong> the app is not directed to children under 18 and collects no user data.</p>
-    <p><strong>Contact:</strong> <a href="mailto:hamzahossam.apps.dev@gmail.com">hamzahossam.apps.dev@gmail.com</a></p>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="./" aria-label="قرشك — الصفحة الرئيسية">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#07734F"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25h28a4 4 0 0 1 4 4v2"/><rect x="14" y="25" width="36" height="24" rx="7"/><path d="M42 37h4"/></g></svg>
+      <span><b>قرشك</b><br><small>QIRSHAK</small></span>
+    </a>
+    <nav class="nav__links" aria-label="أقسام الموقع">
+      <a href="./">الرئيسية</a>
+      <a href="index.html#features">المميزات</a>
+      <a href="index.html#screens">الشاشات</a>
+    </nav>
+    <button class="tgl" id="theme" type="button" aria-label="تبديل الوضع الليلي">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+    </button>
   </div>
+</header>
 
-  <footer>قرشك — Qirshak</footer>
+<main id="main">
+<header class="doc-hero">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal><i></i>سياسة الخصوصية</span>
+    <h1 data-reveal style="--d:60ms">سياسة الخصوصية<span class="doc-hero__sub">تطبيق قرشك</span></h1>
+    <p class="doc-hero__lede" data-reveal style="--d:120ms">قرشك تطبيق مصاريف وميزانيات يعمل على جهازك. السياسة دي بتوضح بالظبط إيه اللي بيحصل في بياناتك، من غير مبالغة ومن غير تفاصيل مخفية.</p>
+    <p class="doc-hero__meta" data-reveal style="--d:160ms">آخر تحديث: 11 ديسمبر 2026</p>
+    <ul class="doc-facts" data-reveal style="--d:200ms">
+      <li>كل البيانات على جهازك</li>
+      <li>مفيش تحليلات ولا إعلانات</li>
+      <li>التطبيق شغّال أوفلاين</li>
+      <li>مفيش حساب عندنا</li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <nav class="doc-toc" aria-label="محتويات السياسة" data-reveal>
+    <h2>المحتويات</h2>
+    <ol>
+      <li><a href="#s1">البيانات بتتخزن فين</a></li>
+      <li><a href="#s2">مفيش تحليلات ومفيش إعلانات</a></li>
+      <li><a href="#s3">قراءة الإشعارات والرسائل</a></li>
+      <li><a href="#s4">البصمة وقفل التطبيق</a></li>
+      <li><a href="#s5">الاتصال بالإنترنت</a></li>
+      <li><a href="#s6">الأذونات وليه</a></li>
+      <li><a href="#s7">الاحتفاظ بالبيانات وحذفها</a></li>
+      <li><a href="#s8">الأطفال</a></li>
+      <li><a href="#s9">تغييرات على السياسة</a></li>
+      <li><a href="#s10">التواصل</a></li>
+    </ol>
+    <p class="doc-toc__en"><a href="#en" dir="ltr">English version ↓</a></p>
+  </nav>
+
+  <div class="doc-body">
+    <article class="doc-sec" id="s1" data-reveal>
+      <span class="doc-num">١</span>
+      <h2>البيانات بتتخزن فين</h2>
+      <p>كل بياناتك — العمليات، الفئات، الميزانيات، الأقساط، الاشتراكات، أهداف التوفير — بتتخزن في قاعدة بيانات على جهازك نفسه. مفيش سيرفر لقرشك، ومفيش حساب بيتعمل عندنا، وبياناتك مش بتترفع لأي مكان من غير ما تطلبها بنفسك.</p>
+    </article>
+
+    <article class="doc-sec" id="s2" data-reveal>
+      <span class="doc-num">٢</span>
+      <h2>مفيش تحليلات ومفيش إعلانات</h2>
+      <p>التطبيق مفيش فيه أي أدوات تحليلات أو تتبع أو إعلانات، ومفيش فيه أي مكتبة بتبعت معلومات عن استخدامك لأي طرف تالت. مفيش مشاركة أو بيع لأي بيانات مع أي حد.</p>
+    </article>
+
+    <article class="doc-sec" id="s3" data-reveal>
+      <span class="doc-num">٣</span>
+      <h2>قراءة الإشعارات والرسائل</h2>
+      <p>لو فعّلت إذن قراءة الإشعارات، التطبيق بيقرأ نص إشعارات تطبيقات البنوك والمحافظ (زي InstaPay وفودافون كاش) على الجهاز عشان يحوّلها لعمليات. القراءة والتحليل بيحصلوا على جهازك، والنص الخام مش بيتبعت لأي مكان ومش بيتخزن لو مش عملية مالية. رسائل رمز التحقق (OTP) بتتجاهل تمامًا.</p>
+    </article>
+
+    <article class="doc-sec" id="s4" data-reveal>
+      <span class="doc-num">٤</span>
+      <h2>البصمة وقفل التطبيق</h2>
+      <p>لو فعّلت قفل التطبيق بالبصمة، البصمة بتتحقق عن طريق نظام التشغيل على جهازك. التطبيق مش بيشوف البصمة ولا بيخزّنها.</p>
+    </article>
+
+    <article class="doc-sec" id="s5" data-reveal>
+      <span class="doc-num">٥</span>
+      <h2>الاتصال بالإنترنت</h2>
+      <p>التطبيق بيشتغل أوفلاين. الحالات الوحيدة اللي بيستخدم فيها الشبكة:</p>
+      <ul class="doc-list">
+        <li><b>النسخ الاحتياطي على Google Drive:</b> لو فعّلته وسجّلت دخول بحسابك في جوجل، التطبيق بيحفظ نسخة في حسابك أنت، وبيقرأها لو أنت طلبت الاسترجاع. الوصول بيتم بموافقتك على تسجيل الدخول، ومحدش غيرك بيوصل للنسخة.</li>
+        <li><b>أسعار الذهب والعملات:</b> التطبيق بيجيب أسعار عامة عشان يعرضها، وبيحتفظ بآخر سعر على الجهاز عشان يشتغل بدون نت.</li>
+      </ul>
+      <p class="doc-note">مفيش أي طلب شبكة تاني، ومفيش أي بيانات مالية بتتبعت في الحالتين دول.</p>
+    </article>
+
+    <article class="doc-sec" id="s6" data-reveal>
+      <span class="doc-num">٦</span>
+      <h2>الأذونات وليه</h2>
+      <ul class="doc-list">
+        <li><b>إذن قراءة الإشعارات:</b> لتسجيل العمليات من إشعارات البنوك والمحافظ (اختياري).</li>
+        <li><b>البصمة:</b> لقفل التطبيق (اختياري).</li>
+        <li><b>الملفات:</b> لتصدير عملياتك في ملف CSV أنت بتختار مكانه، وللنسخ الاحتياطي.</li>
+      </ul>
+    </article>
+
+    <article class="doc-sec" id="s7" data-reveal>
+      <span class="doc-num">٧</span>
+      <h2>الاحتفاظ بالبيانات وحذفها</h2>
+      <p>البيانات بتفضل على جهازك طول ما التطبيق متسطّب. لو مسحت التطبيق أو مسحت بياناته من إعدادات الجهاز، البيانات المحلية بتتمسح. النسخ الاحتياطية اللي أنت عملتها على Google Drive بتتمسح منك عن طريق Drive نفسه.</p>
+    </article>
+
+    <article class="doc-sec" id="s8" data-reveal>
+      <span class="doc-num">٨</span>
+      <h2>الأطفال</h2>
+      <p>التطبيق مش موجّه للأطفال أقل من 18 سنة، ومش بيجمع أي بيانات عن أي مستخدم.</p>
+    </article>
+
+    <article class="doc-sec" id="s9" data-reveal>
+      <span class="doc-num">٩</span>
+      <h2>تغييرات على السياسة</h2>
+      <p>لو حصل تغيير في طريقة تعامل التطبيق مع البيانات، الصفحة دي هتتحدّث بتاريخ جديد، والتغيير هيبان هنا قبل الإصدار اللي بيطبّقه.</p>
+    </article>
+
+    <article class="doc-sec" id="s10" data-reveal>
+      <span class="doc-num">١٠</span>
+      <h2>التواصل</h2>
+      <p>أي سؤال عن الخصوصية: <a href="mailto:hamzahossam.apps.dev@gmail.com">hamzahossam.apps.dev@gmail.com</a></p>
+    </article>
+
+    <section class="doc-en" id="en" dir="ltr" data-reveal>
+      <h2>Privacy Policy — Qirshak</h2>
+      <p class="doc-en__meta">Last updated: 11 December 2026</p>
+      <p>Qirshak is an on-device expense and budget app. All your data (transactions, categories, budgets, installments, subscriptions, savings goals) is stored in a local database on your device. There is no Qirshak server, no account with us, and no upload of your data unless you ask for it.</p>
+      <p>No analytics, no ads, no tracking, no third-party sharing or selling of data.</p>
+      <p><b>Notifications:</b> if you grant notification access, the app reads bank and wallet notification text on your device to turn it into transactions. Parsing happens locally; raw text is never uploaded and is not stored when it is not a financial transaction. One-time passwords are ignored entirely.</p>
+      <p><b>Biometrics:</b> app lock uses your device's own biometric check. The app never sees or stores your fingerprint.</p>
+      <p><b>Network use:</b> only two cases. (1) Google Drive backup, if you enable it and sign in with your own Google account: the backup is written to your own Drive and read back only when you restore. (2) Public gold and currency rates, which are displayed and cached on the device for offline use. No financial data is transmitted in either case.</p>
+      <p><b>Permissions:</b> notification access (optional, to log transactions), biometrics (optional, app lock), file access (to export your transactions to a CSV file you choose and to back up).</p>
+      <p><b>Retention and deletion:</b> data stays on your device while the app is installed. Uninstalling the app or clearing its data removes local data. Drive backups are deleted by you in Google Drive.</p>
+      <p><b>Children:</b> the app is not directed to children under 18 and collects no user data.</p>
+      <p><b>Contact:</b> <a href="mailto:hamzahossam.apps.dev@gmail.com">hamzahossam.apps.dev@gmail.com</a></p>
+    </section>
+
+    <div class="doc-back" data-reveal>
+      <a class="btn btn--primary" href="./">ارجع للصفحة الرئيسية</a>
+      <a class="btn btn--ghost" href="mailto:hamzahossam.apps.dev@gmail.com">اسأل عن الخصوصية</a>
+    </div>
+  </div>
 </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="./" aria-label="قرشك">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#07734F"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25h28a4 4 0 0 1 4 4v2"/><rect x="14" y="25" width="36" height="24" rx="7"/><path d="M42 37h4"/></g></svg>
+          <span><b>قرشك</b><br><small>QIRSHAK</small></span>
+        </a>
+        <p>تطبيق مصاريف وميزانيات على جهازك. مفيش سيرفر، مفيش حساب، مفيش إعلانات.</p>
+      </div>
+      <div>
+        <h4>التطبيق</h4>
+        <ul>
+          <li><a href="index.html#features">المميزات</a></li>
+          <li><a href="index.html#screens">الشاشات</a></li>
+          <li><a href="./">الرئيسية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="mailto:hamzahossam.apps.dev@gmail.com">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__en">Qirshak is an on-device expense and budget app for Android. Everything stays on your phone: no servers, no account with us, no analytics, no ads. Arabic-first, with a full English version.</p>
+    <div class="footer__legal">
+      <span>قرشك © <span id="yr">2026</span> — كل الحقوق محفوظة.</span>
+      <span>تطبيق مصري.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, saved=null;
+  try{saved=localStorage.getItem('qirshak-theme')}catch(e){}
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  root.setAttribute('data-theme', saved || (mq.matches?'dark':'light'));
+  if(!saved && mq.addEventListener){mq.addEventListener('change',function(e){root.setAttribute('data-theme',e.matches?'dark':'light')})}
+  var btn=document.getElementById('theme');
+  if(btn){btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('qirshak-theme',next)}catch(e){}
+  })}
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('is-stuck',window.scrollY>8)};
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+  var yr=document.getElementById('yr'); if(yr){yr.textContent=new Date().getFullYear()}
+  var items=document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.05});
+    items.forEach(function(el){io.observe(el)});
+  }else{items.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+
 </body>
 </html>
