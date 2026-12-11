@@ -373,6 +373,49 @@ html[data-theme="light"] .privacy{background:#06120E}
   .fitem{opacity:1!important;transform:none!important;transition:none!important}
 }
 
+/* ---------- spec (tech) ---------- */
+.tech{background:linear-gradient(180deg,var(--bg-2),var(--bg));border-block:1px solid var(--line)}
+.spec{display:grid;gap:0;margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.spec__row{display:grid;grid-template-columns:.34fr .66fr;gap:clamp(12px,3vw,40px);padding:16px clamp(16px,2.4vw,26px);
+  border-top:1px solid var(--line);transition:background .3s}
+.spec__row:first-child{border-top:0}
+.spec__row:hover{background:var(--card-2)}
+.spec dt{color:var(--ink-3);font-size:.86rem;font-weight:700}
+.spec dd{margin:0;font-size:.92rem;color:var(--ink);line-height:1.75}
+@media(max-width:700px){.spec__row{grid-template-columns:1fr;gap:4px}}
+.tech__note{margin-top:16px;color:var(--ink-3);font-size:.86rem}
+
+/* ---------- source ---------- */
+.source__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,4vw,52px);align-items:center}
+.source h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin:14px 0 12px}
+.source__lede{color:var(--ink-2);font-size:1.02rem;line-height:1.9}
+.source__cta{margin-top:22px}
+.source__fine{margin-top:16px;color:var(--ink-3);font-size:.84rem;line-height:1.8;max-width:44ch}
+.code{background:#0A1512;border:1px solid rgba(43,217,143,.18);border-radius:16px;overflow:hidden;
+  box-shadow:var(--shadow-lg);transition:transform .5s var(--ease),border-color .3s}
+.code:hover{transform:translateY(-3px);border-color:rgba(43,217,143,.34)}
+.code__bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.code__bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.code__bar i:nth-child(1){background:#F87171}.code__bar i:nth-child(2){background:#FBBF24}.code__bar i:nth-child(3){background:#34D399}
+.code__bar span{margin-inline-start:auto;font-size:.72rem;letter-spacing:.1em;color:#6F8C80;font-family:ui-monospace,Menlo,monospace}
+.code pre{margin:0;padding:18px;overflow-x:auto}
+.code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:2;color:#CFEFE0;white-space:pre}
+@media(max-width:900px){.source__grid{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq__list{border-top:1px solid var(--line)}
+.faq__item{border-bottom:1px solid var(--line)}
+.faq__item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;
+  padding:20px 2px;font-weight:700;font-size:1.02rem;list-style:none}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__ic{position:relative;width:26px;height:26px;flex:none;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.faq__ic::before,.faq__ic::after{content:"";position:absolute;inset-inline:7px;top:50%;height:1.6px;background:var(--green);border-radius:2px;transition:transform .35s var(--ease)}
+.faq__ic::after{transform:rotate(90deg)}
+.faq__item[open] .faq__ic::after{transform:rotate(0)}
+.faq__item[open] summary{color:var(--green)}
+.faq__a{padding:0 2px 20px;color:var(--ink-2);font-size:.95rem;line-height:1.9;max-width:70ch}
+.faq__a p{margin:0}
+
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:90;display:none;background:rgba(4,12,9,.86);backdrop-filter:blur(8px);overflow:auto;padding:26px 16px 40px}
 .lb.on{display:block}
@@ -396,6 +439,8 @@ html[data-theme="light"] .privacy{background:#06120E}
     <nav class="nav__links" aria-label="أقسام الصفحة">
       <a href="#features">المميزات</a>
       <a href="#screens">الشاشات</a>
+      <a href="#tech">تحت الغطا</a>
+      <a href="#source">المصدر</a>
       <a href="#privacy">الخصوصية</a>
     </nav>
     <button class="tgl" id="theme" type="button" aria-label="تبديل الوضع الليلي">
@@ -655,6 +700,63 @@ html[data-theme="light"] .privacy{background:#06120E}
   </div>
 </section>
 
+<section class="section tech" id="tech">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow"><i></i>تحت الغطا</span>
+      <h2>مكتوب من الأول، مش ملفوف على خدمة جاهزة</h2>
+      <p>قرشك مكتوب بالكامل بـKotlin على أندرويد. اللي بيقرا رسايل البنك والإشعارات وكشوف الحساب محلّلات جوه التطبيق نفسه، وقراءة الفواتير بمحرك شغّال على الجهاز — مفيش خدمة خارجية بتشوف بياناتك.</p>
+    </div>
+    <dl class="spec" data-reveal>
+        <div class="spec__row"><dt>اللغة</dt><dd>Kotlin 2.4، وXML للموارد والرسومات</dd></div>
+        <div class="spec__row"><dt>الواجهة</dt><dd>Jetpack Compose، Material 3، Navigation Compose، وGlance للويدجتس</dd></div>
+        <div class="spec__row"><dt>البيانات</dt><dd>Room 2.7 مع KSP، وDataStore، وWorkManager للمهام الدورية</dd></div>
+        <div class="spec__row"><dt>الكاميرا والقفل</dt><dd>CameraX 1.5 لتصوير الفواتير، وBiometricPrompt لقفل التطبيق</dd></div>
+        <div class="spec__row"><dt>التحليل المحلي</dt><dd>Tesseract + Leptonica، ومحلّلات مكتوبة للتطبيق لرسايل البنوك والإشعارات وكشوف الحساب، ومحرك قواعد للتصنيف</dd></div>
+        <div class="spec__row"><dt>الشبكة</dt><dd>OkHttp 4 وMoshi — مصدرين عامين للقراءة فقط، وGoogle Sign-In مع Drive REST للنسخ الاختياري</dd></div>
+        <div class="spec__row"><dt>الاختبار</dt><dd>JUnit 4 وRobolectric 4.16 — ترند الشاشات الحقيقية من غير جهاز</dd></div>
+        <div class="spec__row"><dt>البناء</dt><dd>Gradle 9، وAGP 9.1، وminSdk 26، وtarget 36</dd></div>
+    </dl>
+    <p class="tech__note" data-reveal>قراءة الفواتير مبنية للأوزان الثلاثة (arm64-v8a وarmeabi-v7a وx86_64) وشغّالة أوفلاين.</p>
+  </div>
+</section>
+<section class="section source" id="source">
+  <div class="wrap">
+    <div class="source__grid">
+      <div data-reveal>
+        <span class="eyebrow"><i></i>مفتوح المصدر</span>
+        <h2>الكود مفتوح، والرخصة MIT</h2>
+        <p class="source__lede">قرشك كله على GitHub تحت رخصة MIT — تقدر تقراه، تبنيه بنفسك، أو تشارك فيه. وخط Noto Kufi Arabic موزّع تحت رخصة SIL Open Font License 1.1.</p>
+        <div class="source__cta">
+          <a class="btn btn--primary btn--gh" href="https://github.com/HamzaHossam01/qirshak" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="width:19px;height:19px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> شوف الكود على GitHub</a>
+        </div>
+        <p class="source__fine">البناء محتاج JDK 21 وbuild-tools 36. التوقيع بيقرا مسار المفتاح وكلمات السر من متغيرات بيئة، فمفيش أي سر مكتوب جوه الريبو.</p>
+      </div>
+      <div class="code" data-reveal aria-label="أوامر البناء">
+        <div class="code__bar"><i></i><i></i><i></i><span>terminal</span></div>
+        <pre dir="ltr"><code>./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+./gradlew :app:assembleRelease</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow"><i></i>أسئلة</span>
+      <h2>اللي بيتسأل أكتر</h2>
+    </div>
+    <div class="faq__list">
+      <details class="faq__item" data-reveal><summary>محتاج إنترنت عشان يشتغل؟<span class="faq__ic" aria-hidden="true"></span></summary><div class="faq__a"><p>لأ. التطبيق شغّال أوفلاين بالكامل. الشبكة بتتستخدم في حالتين بس: أسعار الذهب والعملات العامة، والنسخة الاحتياطية على درايف لو إنت فعّلتها.</p></div></details>
+      <details class="faq__item" data-reveal><summary>بيقرا كل الإشعارات اللي على الموبايل؟<span class="faq__ic" aria-hidden="true"></span></summary><div class="faq__a"><p>لأ. الوصول للإشعارات مقصور على التطبيقات اللي إنت تضيفها بنفسك، والنص بيتحلل على الجهاز. وأكواد التحقق (OTP) بتتجاهل ومبتتخزنش أبدًا.</p></div></details>
+      <details class="faq__item" data-reveal><summary>فين بتتخزن بياناتي؟<span class="faq__ic" aria-hidden="true"></span></summary><div class="faq__a"><p>في التخزين الخاص بالتطبيق على جهازك. مفيش سيرفر لقرشك، ومفيش حساب بتعمله عندنا، ومفيش تحليلات ولا إعلانات.</p></div></details>
+      <details class="faq__item" data-reveal><summary>وإزاي أحتفظ ببياناتي لو غيّرت الموبايل؟<span class="faq__ic" aria-hidden="true"></span></summary><div class="faq__a"><p>بالنسخة الاحتياطية: ملف واحد مشفّر تحطه فين ما تحب، أو نسخ تلقائي على درايف حسابك لو فعّلته. التطبيق شغّال عادي من غيرها.</p></div></details>
+      <details class="faq__item" data-reveal><summary>النسخة الاحتياطية آمنة؟<span class="faq__ic" aria-hidden="true"></span></summary><div class="faq__a"><p>الملف محمي بـAES-GCM، والمفتاح مشتق من كلمة السر اللي إنت بتدخلها — من غيرها الملف مش بيتفتح.</p></div></details>
+      <details class="faq__item" data-reveal><summary>مجاني فعلاً؟<span class="faq__ic" aria-hidden="true"></span></summary><div class="faq__a"><p>أيوه. مفيش اشتراك، ولا نسخة مدفوعة، ولا إعلان واحد.</p></div></details>
+    </div>
+  </div>
+</section>
 <section class="section privacy" id="privacy">
   <div class="wrap">
     <div data-reveal>
@@ -737,6 +839,8 @@ html[data-theme="light"] .privacy{background:#06120E}
         <ul>
           <li><a href="#features">المميزات</a></li>
           <li><a href="#screens">الشاشات</a></li>
+          <li><a href="#tech">تحت الغطا</a></li>
+          <li><a href="#source">المصدر</a></li>
           <li><a href="#privacy">الخصوصية</a></li>
         </ul>
       </div>
@@ -910,4 +1014,4 @@ html[data-theme="light"] .privacy{background:#06120E}
 })();
 </script>
 </body>
-              </html>
+  </html>
